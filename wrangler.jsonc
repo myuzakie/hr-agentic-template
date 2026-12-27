@@ -1,0 +1,21 @@
+// Cloudflare Workers, static assets saja. Satu kode, dua Worker:
+//   kantor lama: build "sh build.sh kantor-lama", deploy "npx wrangler deploy --env kantor-lama"
+//   kantor baru: build "sh build.sh kantor-baru", deploy "npx wrangler deploy --env kantor-baru"
+// build.sh menyalin src/ ke dist/ dan data/<kantor>.json ke dist/data.json.
+// "name" tiap environment harus sama dengan nama project Worker di dashboard (Workers Builds).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hr-agentic-template",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "env": {
+    "kantor-lama": {
+      "name": "hr-kantor-lama",
+      "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+    },
+    "kantor-baru": {
+      "name": "hr-kantor-baru",
+      "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+    }
+  }
+}

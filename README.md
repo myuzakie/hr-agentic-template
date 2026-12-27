@@ -20,4 +20,4 @@ Kerangka saja (27 Des 2026). Belum ada kode fitur.
 ## Stack dan deploy
 
 - Statis murni (HTML/CSS/JS, ES modules), tanpa backend. Vite vanilla hanya bila perlu.
-- Dua project Cloudflare Pages dari repo ini (kantor lama dan kantor baru), beda file data; disambungkan ke GitHub oleh pemilik repo.
+- Deploy: Cloudflare Workers static assets, dua Worker dari repo ini: `hr-kantor-lama` (`sh build.sh kantor-lama` + `npx wrangler deploy --env kantor-lama`) dan `hr-kantor-baru` (`kantor-baru`). `build.sh` menyalin `src/` dan `data/<kantor>.json` (jadi `data.json`) ke `dist/`. Disambungkan ke GitHub oleh pemilik repo.
